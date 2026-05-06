@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Navigation } from "./components/navigation";
+import { AuthHeader } from "./components/auth-header";
+import { ClerkProvider } from "@clerk/nextjs";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +30,20 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="antialiased min-h-full flex flex-col">
+        <ClerkProvider>
+          <header className="bg-slate-900 text-white p-4 text-center">
+            {/* <p>Welcome to the practice Nextjs</p> */}
+            <Navigation></Navigation>
+            <AuthHeader />
+          </header>
+
+          {children}
+          <footer className="bg-slate-900 text-white p-4 text-center">
+            <p> Wilfredery Ant. Dilone Cordero</p>
+          </footer>
+        </ClerkProvider>
+      </body>
     </html>
   );
 }
